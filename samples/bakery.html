@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Proof Bakery</title>
+<meta name="description" content="Sample website for a made-up bakery in Maple Valley, with a daily menu, opening hours and a demo cake order form.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Little Proof Bakery (sample website)">
+<meta property="og:description" content="Sample website for a made-up bakery in Maple Valley, with a daily menu, opening hours and a demo cake order form.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231b352b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Young+Serif&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit}button,input,select{font:inherit;color:inherit}[hidden]{display:none!important}
+.band{padding:clamp(52px,7vw,100px) max(20px,calc((100vw - 1220px)/2),4vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:11px 28px;border:1px solid var(--btn);background:var(--btn);color:var(--btnt);font-weight:600;text-decoration:none;cursor:pointer}
+.ph{position:relative;overflow:hidden;background:var(--ph);color:var(--pht);display:grid;place-items:center;text-align:center;font-size:14px;padding:16px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.note{background:#111;color:#fff;text-align:center;padding:8px 16px;font-size:13px}
+address{font-style:normal}#hrs div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--rule)}#hrs .t,#open{font-weight:700}
+form,#done{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}#done{display:block}#done p{margin:12px 0 22px}
+.w{grid-column:1/-1}fieldset{border:0;margin:0;padding:0}legend,form>label{font-weight:600}legend{padding:0;margin-bottom:8px}form>label{display:grid;gap:6px}
+form input:not([type=radio]),form select{width:100%;min-height:50px;font-size:16px;font-weight:400;border:1px solid #857a70;border-radius:var(--r);padding:10px 12px;background:#fff;color:#1b1714}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr));gap:8px}
+.opts label{position:relative;display:grid}.opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opts span{border:1px solid #857a70;border-radius:var(--r);padding:11px 12px;min-height:48px;line-height:1.35}.opts small,.opts b{display:block}.opts small{font-size:14px}
+.opts input:checked+span{background:var(--pick);border-color:var(--pick);color:var(--pickt)}.opts input:focus-visible+span,:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#sum{display:flex;justify-content:space-between;align-items:end;gap:16px;border-top:1px solid currentColor;padding-top:14px}#sum b{flex:none;font-size:30px;line-height:1.1}#err{font-weight:700}#err:empty{display:none}
+@media(max-width:420px){form>label{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--btn:#a4541c;--btnt:#fff;--ph:#2b4a3d;--pht:#cfdcd2;--rule:#cfc8b8;--r:0;--pick:#1b352b;--pickt:#fff;--focus:#d98a3d;--green:#1b352b;--ink:#201a14}
+body{margin:0;color-scheme:light;background:#fbf9f4;color:var(--ink);font:16px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Young Serif",Georgia,serif;font-weight:400;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,50px);line-height:1.1}h3{font-size:24px;line-height:1.2}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;display:flex;align-items:center;gap:28px;padding:10px max(20px,calc((100vw - 1220px)/2),4vw)}
+.logo{font-size:22px;line-height:1.1;text-decoration:none;margin-right:auto}
+header a:not(.logo):not(.btn){text-decoration:none;padding:10px 0}header a:hover{text-decoration:underline;text-underline-offset:6px}header .btn{min-height:44px;padding:7px 18px}
+@media(max-width:700px){header a:not(.logo):not(.btn){display:none}}
+.hero{position:relative;min-height:min(82vh,760px);display:flex;align-items:end;color:#fff;background:var(--green)}
+.hero .ph{position:absolute;inset:0;place-items:start center;padding-top:15vh}.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#0f1f1900 25%,#0f1f19e0 92%)}
+.hero>div{position:relative;z-index:1;width:100%;padding-block:40px clamp(36px,5vw,64px)}
+h1{font-size:clamp(42px,7.4vw,92px);line-height:1.02;max-width:12ch}
+.hero p{font-size:19px;max-width:44ch;margin:18px 0 26px}
+.info{background:var(--green);color:#fff;display:flex;flex-wrap:wrap;gap:6px 48px;padding-block:18px!important;border-top:1px solid #ffffff38}
+</style>
+<p class="note">Sample website for a made-up bakery. Photos are AI-generated.</p>
+<header><a class="logo" href="#top">Little Proof</a><a href="#bread">What we bake</a><a href="#how">Our bread</a><a href="#visit">Visit</a><a class="btn ord" href="#cakes">Order a cake</a></header>
+<main id="top">
+<section class="hero"><figure class="ph">Photo: sourdough loaves<img src="photos/bakery-hero.jpg" alt="Sourdough loaves with dark, blistered crusts"></figure>
+  <div class="band"><h1>Real bread, baked every morning</h1><p>Naturally leavened loaves, butter pastry and cakes to order, from our kitchen in Maple Valley.</p><a class="btn" href="#bread">See what we bake</a></div></section>
+<div class="band info"><span id="open"></span><span>123 Sample Street, Maple Valley</span><span>425-555-0163</span></div>
+
+<style>
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 48px}.top p{max-width:42ch}
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 56px;margin-top:44px}
+.list h3{border-bottom:2px solid var(--ink);padding-bottom:12px}
+.list li{padding:15px 0;border-bottom:1px solid var(--rule)}.list li>div{display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:17px}.list small{font-size:15px;color:#6a5d4f}
+#allergy{margin-top:32px;font-size:15px;max-width:76ch;color:#6a5d4f}
+@media(max-width:860px){.list{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="bread"><div class="top"><h2>What we bake</h2><p>Everything is baked the same day. Popular loaves can sell out by early afternoon, so call to have one set aside.</p></div>
+  <div class="list" id="list"></div>
+  <p id="allergy">We bake with wheat, milk, eggs, nuts and sesame in one kitchen. Please tell us about allergies before you order.</p></section>
+
+<style>
+#how{background:#ece5d6;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#how .ph{min-height:clamp(320px,48vw,620px)}
+#how>div{align-self:center;padding:48px max(20px,4vw) 48px clamp(20px,6vw,90px)}
+#how p{margin-top:18px;max-width:50ch;font-size:17px}
+#how dl{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:520px}#how dt{font:400 30px/1.1 "Young Serif",Georgia,serif;color:#8c4313}#how dd{font-size:15px;margin-top:6px}
+@media(max-width:760px){#how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="how"><figure class="ph">Photo: croissants<img src="photos/bakery-croissant.jpg" alt="Golden, flaky croissants on a baking tray" loading="lazy"></figure>
+  <div><h2>Slow dough, short list</h2><p>Our sourdough is flour, water, salt and time. We shape it by hand in the afternoon, rest it overnight and bake it dark, so the crust has flavor and the inside stays soft for days.</p><p>Croissant dough is folded with butter over two days. There is no quick version.</p>
+  <dl><div><dt>24 hours</dt><dd>from mix to oven</dd></div><div><dt>3</dt><dd>ingredients in our sourdough</dd></div><div><dt>8 am</dt><dd>first loaves on the shelf</dd></div></dl></div></section>
+
+<style>
+#cakes{background:var(--green);color:#fff;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:36px 72px;align-items:start}
+#cakes .ph{aspect-ratio:1;margin-top:30px;--ph:#315546}#cakes>div>p{margin-top:16px;font-size:18px;max-width:42ch}
+#cakes form,#cakes #done{background:#fbf9f4;color:var(--ink);padding:clamp(20px,3vw,40px)}#err{color:#a01c1c}
+@media(max-width:800px){#cakes{grid-template-columns:minmax(0,1fr)}#cakes .ph{aspect-ratio:4/3}}
+</style>
+<section class="band ord" id="cakes"><div><h2>Cakes to order</h2><p>Simple, well-made cakes for birthdays, showers and dinners. Please give us at least three days. We'll call to confirm.</p><figure class="ph">Photo: layer cake<img src="photos/bakery-cake.jpg" alt="Two-layer cake with white buttercream and fresh raspberries" loading="lazy"></figure></div>
+  <div><form id="f" novalidate>
+      <fieldset class="w"><legend>Size</legend><div class="opts" id="size"></div></fieldset>
+      <fieldset class="w"><legend>Flavor</legend><div class="opts" id="kind"></div></fieldset>
+      <label class="w" for="msg">Message on the cake<input id="msg" maxlength="40" placeholder="Happy birthday"></label>
+      <label for="date">Pickup date<input id="date" type="date"></label>
+      <label for="time">Pickup time<select id="time"></select></label>
+      <label for="name">Name<input id="name" autocomplete="name"></label>
+      <label for="phone">Phone<input id="phone" type="tel" autocomplete="tel"></label>
+      <p class="w" id="sum" aria-live="polite"></p><p class="w" id="err" role="alert"></p>
+      <button class="btn w">Send order request</button>
+    </form>
+    <div id="done" tabindex="-1" hidden><h3>That's how an order request would look</h3><p id="ok"></p><button class="btn" type="button" id="again">Try another order</button></div></div></section>
+
+<style>
+#visit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 72px}address{font-size:19px;margin:20px 0 26px}
+footer{background:#12241d;color:#fff;display:flex;flex-wrap:wrap;gap:10px 40px;align-items:center;padding-block:32px!important}
+@media(max-width:700px){#visit{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="visit"><div><h2>Visit the shop</h2><address>123 Sample Street<br>Maple Valley, Washington<br>425-555-0163<br>@littleproof.sample</address><p>Restaurants and cafes: ask us about wholesale bread.</p></div><div><h3>Hours</h3><dl id="hrs"></dl></div></section>
+</main>
+<footer class="band"><a class="logo" href="#top">Little Proof</a><p>Sample website by Daniela, web developer in Maple Valley. <a href="../#work">See all samples</a></p></footer>
+<script>
+{
+// ---------- Edit these for a real client ----------
+const menu={ // name, description, price
+ 'Bread':[['Country sourdough','Dark crust, open crumb',9],['Seeded rye','Sunflower, flax and caraway',9.5],['Baguette','Baked twice a day',4.5],['Olive and rosemary','Fridays and Saturdays',10]],
+ 'Pastry':[['Butter croissant','Laminated over two days',4.25],['Almond croissant','Filled and baked twice',5.5],['Pain au chocolat','Two dark chocolate batons',4.75],['Cinnamon bun','Brown butter glaze',5]],
+ 'Tarts and cookies':[['Lemon tart','Torched meringue',7],['Pear and almond tart','Whole tart serves eight',38],['Chocolate chip cookie','Dark chocolate, sea salt',3.5],['Box of six','Any cookies or buns',24]]};
+const hours=[[8,15],null,[8,17],[8,17],[8,17],[8,18],[8,17]]; // Sunday first
+const order={days:3,size:[['6 inch','Serves 8',48],['8 inch','Serves 14',68],['10 inch','Serves 24',95]],kind:['Vanilla raspberry','Chocolate','Lemon','Carrot']};
+// ---------------------------------------------------
+const $=i=>document.getElementById(i);
+const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const clock=h=>{const n=Math.floor(h);return (n%12||12)+(h%1?':30':'')+(n<12?' am':' pm')};
+const money=n=>'$'+(n%1?n.toFixed(2):n);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
+
+// Photos: the grey label shows until the file exists
+document.querySelectorAll('.ph img').forEach(i=>{const bad=()=>i.remove();i.complete&&!i.naturalWidth?bad():i.addEventListener('error',bad)});
+
+// Hours
+{const n=new Date(),td=n.getDay(),hh=n.getHours()+n.getMinutes()/60,h=hours[td];let i=1;while(!hours[(td+i)%7])i++;const x=(td+i)%7;
+$('open').textContent=h&&hh>=h[0]&&hh<h[1]?`Open now until ${clock(h[1])}`:h&&hh<h[0]?`Opens today at ${clock(h[0])}`:`Closed now. Opens ${days[x]} at ${clock(hours[x][0])}`;
+$('hrs').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="${i===td?'t':''}"><dt>${days[i]}${i===td?' (today)':''}</dt><dd>${hours[i]?clock(hours[i][0])+' to '+clock(hours[i][1]):'Closed'}</dd></div>`).join('')}
+
+// Special orders (demo). A shop that takes none: set order to null, or open the page with #simple
+const showOrders=()=>document.querySelectorAll('.ord').forEach(e=>e.hidden=!order||location.hash==='#simple');
+showOrders();addEventListener('hashchange',showOrders);
+if(order){
+ const chosen=n=>+(document.querySelector(`[name=${n}]:checked`)?.value||0),day=()=>$('date').value?new Date($('date').value+'T12:00'):null;
+ const radios=(n,l,on)=>l.map((o,i)=>`<label for="${n}${i}"><input type="radio" name="${n}" id="${n}${i}" value="${i}"${i===on?' checked':''}><span>${Array.isArray(o)?`<b>${o[0]}</b><small>${o[1]}, ${money(o[2])}</small>`:o}</span></label>`).join('');
+ $('size').innerHTML=radios('size',order.size,1);$('kind').innerHTML=radios('kind',order.kind,0);
+ const problem=()=>{const d=day();return !d?'Please pick a pickup date.':$('date').value<iso(plus(order.days))?`We need at least ${order.days} day${order.days>1?'s':''}. Please pick a later date.`:!hours[d.getDay()]?`We're closed on ${days[d.getDay()]}s. Please pick another day.`:''};
+ const times=()=>{const bad=problem(),old=$('time').value,l=[];$('err').textContent=$('date').value?bad:'';if(!bad){const h=hours[day().getDay()];for(let t=h[0]+1;t<h[1];t++)l.push(clock(t))}
+  $('time').innerHTML=l.length?l.map(t=>`<option>${t}</option>`).join(''):'<option value="">Pick a date first</option>';if(l.includes(old))$('time').value=old};
+ const total=()=>{const s=order.size[chosen('size')];$('sum').innerHTML=`<span>${s[0]}, ${order.kind[chosen('kind')]}<br>Estimate, before tax</span><b>${money(s[2])}</b>`};
+ const reset=()=>{$('done').hidden=true;$('f').hidden=false;$('err').textContent=''};
+ let j=order.days;while(!hours[plus(j).getDay()])j++;$('date').min=iso(plus(order.days));$('date').value=iso(plus(j));times();total();
+ $('f').addEventListener('input',e=>{if(e.target.id==='date')times();else if(e.target.id!=='time')$('err').textContent='';total()});
+ $('f').addEventListener('submit',e=>{e.preventDefault();const p=problem(),bad=p?[p,'date']:!$('name').value.trim()?['Please add your name.','name']:$('phone').value.replace(/\D/g,'').length<10?['Please add a 10-digit phone number.','phone']:null;
+  if(bad){$('err').textContent=bad[0];$(bad[1]).focus();return}
+  const s=order.size[chosen('size')],m=$('msg').value.trim();
+  $('ok').textContent=`Thanks, ${$('name').value.trim()}. On a real site, the shop would now get your request: ${s[0]}, ${order.kind[chosen('kind')]}${m?', “'+m+'”':''}, ${day().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})} at ${$('time').value}, about ${money(s[2])}. This is a sample, so nothing was sent or saved.`;
+  $('f').hidden=true;$('done').hidden=false;$('done').focus();$('name').value=$('phone').value=''});
+ $('again').addEventListener('click',()=>{reset();$('msg').focus()});
+}
+$('list').innerHTML=Object.entries(menu).map(([g,l])=>`<div><h3>${g}</h3><ul>${l.map(m=>`<li><div><span>${m[0]}</span><span>${money(m[2])}</span></div><small>${m[1]}</small></li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</body>
+</html>
