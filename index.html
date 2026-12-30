@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Websites for Black Diamond businesses</title>
-<meta name="description" content="One-page websites for businesses in Black Diamond, Washington, designed and built in 48 hours for a fixed price of $300 USD.">
-<meta property="og:title" content="Websites for Black Diamond businesses">
-<meta property="og:description" content="One-page websites for businesses in Black Diamond, Washington, designed and built in 48 hours for a fixed price of $300 USD.">
+<title>Websites for Puget Sound businesses</title>
+<meta name="description" content="One-page websites for businesses in the Puget Sound area of Washington, designed and built in 48 hours for a fixed price of $300 USD.">
+<meta property="og:title" content="Websites for Puget Sound businesses">
+<meta property="og:description" content="One-page websites for businesses in the Puget Sound area of Washington, designed and built in 48 hours for a fixed price of $300 USD.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://black-diamond.daniela-websites.workers.dev/">
-<meta property="og:image" content="https://black-diamond.daniela-websites.workers.dev/nails.jpg">
+<meta property="og:url" content="https://puget-sound.daniela-websites.workers.dev/">
+<meta property="og:image" content="https://puget-sound.daniela-websites.workers.dev/nails.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="780">
 <meta name="twitter:card" content="summary_large_image">
@@ -51,7 +51,7 @@ header a:not(.logo){text-decoration:none;font-size:16px;min-height:44px;display:
 <header><a class="logo" href="#top">Daniela</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#more-services">Extras</a><a href="#questions">Questions</a><a href="#contact">Contact</a></header>
 <main id="top">
 <section class="band hero">
-  <div><h1>Websites for Black Diamond businesses, ready in 48 hours</h1><p>I'm Daniela, a web developer. I design and build one-page sites for a fixed price of $300, in US dollars.</p><div class="acts"><a class="btn" href="#contact">Start a project</a><a class="text" href="#work">See sample work</a></div></div>
+  <div><h1>Websites for Puget Sound businesses, ready in 48 hours</h1><p>I'm Daniela, a web developer. I design and build one-page sites for a fixed price of $300, in US dollars.</p><div class="acts"><a class="btn" href="#contact">Start a project</a><a class="text" href="#work">See sample work</a></div></div>
   <div class="view"><img src="nails.jpg" width="1200" height="780" alt="Sample nail studio website on a computer"><img class="ph" src="pizza-phone.jpg" width="585" height="1170" alt="Sample pizza shop website on a phone"></div>
 </section>
 
@@ -124,7 +124,7 @@ details p{padding-bottom:20px;max-width:60ch;color:var(--soft)}
 @media(max-width:760px){#questions{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="questions">
-  <div id="about"><h2>You work with me directly</h2><p>I design the site, write the code and answer your messages. I've built software for private clients since 2025.</p><p>I'm based near Toronto, Canada, and I work with Black Diamond businesses online. We can talk by phone, text or video, and you see the site on your own screen before you approve it.</p></div>
+  <div id="about"><h2>You work with me directly</h2><p>I design the site, write the code and answer your messages. I've built software for private clients since 2025.</p><p>I'm based near Toronto, Canada, and I work with Puget Sound businesses online. We can talk by phone, text or video, and you see the site on your own screen before you approve it.</p></div>
   <div>
     <h3>Before you start</h3><div class="qs"><details open><summary>Will I pay anything besides the $300?</summary><p>Most one-page sites cost about $10 to $20 a year to keep, for the web address. The rest depends on what you use:</p><dl class="cost"><div><dt>Web address (domain)</dt><dd>About $10 to $20 a year</dd></div><div><dt>Hosting, which keeps the site online</dt><dd>Often free for a simple site, or up to about $25 a month</dd></div><div><dt>Request form</dt><dd>Often free for a few requests, or about $10 to $15 a month</dd></div><div><dt>Live booking, if you add it</dt><dd>Free plans available, plus fees on online payments</dd></div></dl><p>These are estimates in US dollars, before tax. You pay each company directly, and I'll confirm your costs in writing before you pay the deposit.</p></details>
 <details><summary>What if I don't have good photos?</summary><p>Clear phone photos in daylight usually work well. I can tell you which ones to take, or design a page that needs only a few.</p></details>
@@ -167,7 +167,7 @@ footer{background:var(--ink);color:#c3c5cb;border-top:1px solid #3a3c43;padding-
   </form>
 </section>
 </main>
-<footer class="band"><p>Daniela, web developer. Based near Toronto, working with businesses in Black Diamond, Washington.</p></footer>
+<footer class="band"><p>Daniela, web developer. Based near Toronto, working with businesses in the Puget Sound area of Washington.</p></footer>
 
 <script>
 {
@@ -197,7 +197,7 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();
  const reach=val('reach');
  if(!isEmail(reach)&&!isPhone(reach)){$('reach').setCustomValidity('Enter an email address, or a phone number with area code.');$('reach').reportValidity();return}
  const pick=i=>$(i).selectedOptions[0].text,b=val('biz');
- const data={access_key:formKey,subject:'Black Diamond website inquiry from '+(b||val('name')),from_name:'Daniela websites',name:val('name'),business:b||'Not given',contact:reach,type:pick('type'),needs:pick('need'),message:val('more')||'None'};
+ const data={access_key:formKey,subject:'Puget Sound website inquiry from '+(b||val('name')),from_name:'Daniela websites',name:val('name'),business:b||'Not given',contact:reach,type:pick('type'),needs:pick('need'),message:val('more')||'None'};
  if(isEmail(reach))data.email=reach;
  if($('trap').checked)data.botcheck=true;
  $('send').disabled=true;said('Sending...');
